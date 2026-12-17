@@ -1,55 +1,104 @@
 #include <stdio.h>
+#include <string.h>
 
 int main()
 {
-    int choice;
-    float amount[10];
-    char category[10];
-    int n = 0, i;
-    char search;
+    int choice, n = 0, i;
+    float amount[10], total;
+    char category[10][20];
+    char search[20];
 
-    printf("1. Add Expense\n");
-    printf("2. View Expenses\n");
-    printf("3. Search by Category\n");
-    printf("Enter your choice: ");
-    scanf("%d", &choice);
-
-    if (choice == 1)
+    while (1)
     {
-        printf("Enter amount: ");
-        scanf("%f", &amount[n]);
+        printf("\n===== PERSONAL EXPENSE TRACKER =====\n");
+        printf("1. Add Expense\n");
+        printf("2. View Expenses\n");
+        printf("3. Search by Category\n");
+        printf("4. Exit\n");
 
-        printf("Enter category (A/B/C): ");
-        scanf(" %c", &category[n]);
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
 
-        printf("Expense Added");
-    }
-    else if (choice == 2)
-    {
-        for (i = 0; i <= n; i++)
+        switch (choice)
         {
-            printf("\nAmount = %.2f", amount[i]);
-            printf("\nCategory = %c", category[i]);
-        }
-    }
-    else if (choice == 3)
-    {
-        printf("Enter category: ");
-        scanf(" %c", &search);
+        case 1:
+            if (n < 10)
+            {
+                printf("Enter Amount: ");
+                scanf("%f", &amount[n]);
 
-        if (category[0] == search)
-        {
-            printf("Amount = %.2f", amount[0]);
+                printf("Enter Category: ");
+                scanf("%s", category[n]);
+
+                n++;
+                printf("Expense Added Successfully!\n");
+            }
+            else
+            {
+                printf("Expense List is Full!\n");
+            }
+            break;
+
+        case 2:
+            if (n == 0)
+            {
+                printf("No Expenses Added!\n");
+            }
+            else
+            {
+                printf("\n------------------------------------------\n");
+                printf("S.No\tAmount\t\tCategory\n");
+                printf("------------------------------------------\n");
+
+                for (i = 0; i < n; i++)
+                {
+                    printf("%d\t%.2f\t\t%s\n", i + 1, amount[i], category[i]);
+                }
+
+                printf("------------------------------------------\n");
+            }
+            break;
+
+        case 3:
+            if (n == 0)
+            {
+                printf("No Expenses Added!\n");
+            }
+            else
+            {
+                total = 0;
+
+                printf("Enter Category to Search: ");
+                scanf("%s", search);
+
+                for (i = 0; i < n; i++)
+                {
+                    if (strcmp(category[i], search) == 0)
+                    {
+                        total = total + amount[i];
+                    }
+                }
+
+                if (total > 0)
+                {
+                    printf("Total Amount Spent in %s = %.2f\n", search, total);
+                }
+                else
+                {
+                    printf("Category Not Found!\n");
+                }
+            }
+            break;
+
+        case 4:
+            printf("Thank You!\n");
+            return 0;
+
+        default:
+            printf("Invalid Choice!\n");
         }
-        else
-        {
-            printf("Expense not found");
-        }
-    }
-    else
-    {
-        printf("Invalid Choice");
     }
 
     return 0;
 }
+          
